@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: dynca-demo-mailbox
+    runtime: node
+    plan: free
+    buildCommand: echo "ok"
+    startCommand: node index.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: MAILBOX_TTL_MS
+        value: "604800000"
